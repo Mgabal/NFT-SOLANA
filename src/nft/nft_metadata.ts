@@ -22,16 +22,31 @@ umi.use(
 umi.use(signerIdentity(signer));
 
 (async () => {
-  try {
-    //change the image uri to your image uri obtained from nft_image.ts
+try {
     const image =
-      "https://gateway.irys.xyz/5EDyiNrMWfhjdsEwXLrwkHPwZoZB2m1A2Kudrfxo1tpr";
+      "https://gateway.irys.xyz/2U8KuiYat8g2sYHiaXGbkrzmzD6Ccw23GMX23tzkVc6m";
 
-    //json scheme : https://www.metaplex.com/docs/smart-contracts/core/json-schema
-    //change the metadata
-    // const metadata =
-    // const myUri =
-    // console.log(`metadata uri: ${myUri} `);
+    const metadata = {
+      name: "My First NFT",
+      description: "An NFT minted using MPL Core on Solana devnet.",
+      image,
+      attributes: [
+        { trait_type: "Background", value: "Blue" },
+        { trait_type: "Type", value: "MPL Core" },
+      ],
+      properties: {
+        files: [
+          {
+            uri: image,
+            type: "image/jpeg",
+          },
+        ],
+        category: "image",
+      },
+    };
+
+    const myUri = await umi.uploader.uploadJson(metadata);
+    console.log(`metadata uri: ${myUri} `);
   } catch (error) {
     console.log("error", error);
   }

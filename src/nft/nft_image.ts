@@ -26,14 +26,14 @@ umi.use(signerIdentity(signer));
 
 (async () => {
   try {
-    //chanege image path to your image path
-    const image = await readFile("file-path");
+    const image = await readFile("/Users/gabal/spl-nft-q326/src/nft/resized_image.jpg");
 
-    //change the image name and mime type
-    // const file =
+    const file = createGenericFile(image, "resized_image.jpg", {
+      contentType: "image/jpeg",
+    });
 
-    // const [myUri] =
-    // console.log("Your image URI: ", myUri);
+    const [myUri] = await umi.uploader.upload([file]);
+    console.log("Your image URI: ", myUri);
   } catch (error) {
     console.log(error);
   }
